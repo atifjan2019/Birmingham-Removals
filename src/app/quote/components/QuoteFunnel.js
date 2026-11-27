@@ -10,14 +10,15 @@ import Step2Bedrooms from "./Step2Bedrooms";
 import Step2FromPostcode from "./Step2FromPostcode";
 import Step3ToPostcode from "./Step3ToPostcode";
 import Step4MoveDate from "./Step4MoveDate";
+import StepLoadingHelp, { loadingHelpExtra } from "./StepLoadingHelp";
 import Step5Loading from "./Step5Loading";
 import Step6LeadCapture from "./Step6LeadCapture";
 import Step7Success from "./Step7Success";
 import { SITE_SETTINGS_FALLBACK, telHref } from "@/lib/siteSettings";
 import { captureAbandonedLead } from "@/app/actions/booking";
 
-// Steps: 1=MoveType, 2=Bedrooms(conditional), 3=FromPostcode, 4=ToPostcode, 5=MoveDate, 6=Loading, 7=LeadCapture, 8=Success
-const TOTAL_VISIBLE_STEPS = 7; // excluding loading & success
+// Steps: 1=MoveType, 2=Bedrooms(conditional), 3=FromPostcode, 4=ToPostcode, 5=MoveDate,
+// 6=LoadingHelp (who loads and unloads), 7=Loading, 8=LeadCapture, 9=Success
 
 const slideVariants = {
   enter: (dir) => ({ x: dir > 0 ? 300 : -300, opacity: 0 }),
@@ -60,7 +61,8 @@ function hasMeaningfulField(data) {
       data.fullName ||
       data.phone ||
       data.email ||
-      data.flexibleDates,
+      data.flexibleDates ||
+      data.loadingHelp,
   );
 }
 
@@ -72,6 +74,7 @@ function abandonedSignature(data) {
     toPostcode: data.toPostcode || "",
     moveDate: data.moveDate || "",
     flexibleDates: Boolean(data.flexibleDates),
+    loadingHelp: data.loadingHelp || "",
     fullName: data.fullName || "",
     phone: data.phone || "",
     email: data.email || "",
@@ -122,6 +125,9 @@ export default function QuoteFunnel({ settings }) {
     toPostcode: toParam,
     moveDate: "",
     flexibleDates: false,
+    loadingHelp: "",
+    // Sent with the enquiry; holds the loading help answer as a readable label.
+    extras: [],
     fullName: "",
     phone: "",
     email: "",
@@ -140,7 +146,7 @@ export default function QuoteFunnel({ settings }) {
   };
 
   const getNextStep = (currentStep) => {
-    for (let next = currentStep + 1; next <= 8; next += 1) {
+    for (let next = currentStep + 1; next <= 9; next += 1) {
       if (isStepEnabled(next)) return next;
     }
     return currentStep;
@@ -148,7 +154,7 @@ export default function QuoteFunnel({ settings }) {
 
   const getPreviousStep = (currentStep) => {
     for (let prev = currentStep - 1; prev >= 1; prev -= 1) {
-      if (prev === 6) continue;
+      if (prev === 7) continue;
       if (isStepEnabled(prev)) return prev;
     }
     return currentStep;
@@ -211,7 +217,7 @@ export default function QuoteFunnel({ settings }) {
       captureDisabled.current ||
       isCompletingBooking ||
       !hasUserInteracted.current ||
-      step >= 8 ||
+      step >= 9 ||
       !hasMeaningfulField(data)
     ) {
       return undefined;
@@ -245,8 +251,8 @@ export default function QuoteFunnel({ settings }) {
 
   // Calculate progress (exclude loading step from count)
   const getProgressPercent = () => {
-    const visibleSteps = [1, 2, 3, 4, 5, 7].filter(isStepEnabled);
-    const progressStep = step === 6 ? 5 : step;
+    const visibleSteps = [1, 2, 3, 4, 5, 6, 8].filter(isStepEnabled);
+    const progressStep = step === 7 ? 6 : step;
     const index = visibleSteps.indexOf(progressStep);
 
     if (index === -1) return 100;
@@ -255,12 +261,12 @@ export default function QuoteFunnel({ settings }) {
   };
 
   const getStepLabel = () => {
-    const visibleSteps = [1, 2, 3, 4, 5, 7].filter(isStepEnabled);
+    const visibleSteps = [1, 2, 3, 4, 5, 6, 8].filter(isStepEnabled);
     const index = visibleSteps.indexOf(step);
 
-    if (step === 6) return ""; // loading step
-    if (step === 7) return "Almost there";
-    if (step === 8) return "";
+    if (step === 7) return ""; // loading step
+    if (step === 8) return "Almost there";
+    if (step === 9) return "";
     return `Step ${index + 1} of ${visibleSteps.length}`;
   };
 
@@ -303,7 +309,7 @@ export default function QuoteFunnel({ settings }) {
           {/* Card */}
           <div className="bg-white rounded-2xl border border-gray-200/60 shadow-xl shadow-gray-200/40 overflow-hidden">
             {/* Progress bar */}
-            {step <= 7 && step !== 6 && (
+            {step <= 8 && step !== 7 && (
               <div className="px-6 pt-6 pb-0">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs text-muted">
@@ -378,13 +384,21 @@ export default function QuoteFunnel({ settings }) {
                     />
                   )}
                   {step === 6 && (
+                    <StepLoadingHelp
+                      value={data.loadingHelp}
+                      onChange={(v) => update({ loadingHelp: v, extras: [loadingHelpExtra(v)].filter(Boolean) })}
+                      onNext={goNext}
+                      onBack={goBack}
+                    />
+                  )}
+                  {step === 7 && (
                     <Step5Loading
                       fromPostcode={data.fromPostcode}
                       moveDate={data.moveDate}
                       onComplete={goNext}
                     />
                   )}
-                  {step === 7 && (
+                  {step === 8 && (
                     <Step6LeadCapture
                       data={data}
                       abandonedBookingId={abandonedBookingId}
@@ -396,7 +410,7 @@ export default function QuoteFunnel({ settings }) {
                       onBack={goBack}
                     />
                   )}
-                  {step === 8 && <Step7Success data={data} detailsToken={detailsToken} />}
+                  {step === 9 && <Step7Success data={data} detailsToken={detailsToken} />}
                 </motion.div>
               </AnimatePresence>
             </div>

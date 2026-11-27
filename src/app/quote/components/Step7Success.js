@@ -149,6 +149,14 @@ export default function Step7Success({ data, detailsToken }) {
             {moveTypeLabels[data.moveType] || data.moveType}
           </span>
         </div>
+        {data.loadingHelp && (
+          <div>
+            <span className="text-muted text-xs">Loading and unloading: </span>
+            <span className="text-gray-900 text-xs font-medium">
+              {data.loadingHelp === "crew" ? "Our team does it" : "You do it yourself"}
+            </span>
+          </div>
+        )}
       </motion.div>
     </div>
   );
