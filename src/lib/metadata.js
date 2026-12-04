@@ -6,9 +6,19 @@ import { BUSINESS } from "@/config/business";
  * brand first), otherwise the keyword and the brand. Rendered as an absolute
  * title, because the brand is already in it.
  */
+// Search Console (Oct to Dec 2026): area pages earned impressions but almost
+// no clicks, and longer town names fell back to a bare "Removals X |
+// Birmingham Removals". The title now leads with the two claims the pages
+// already make, a fixed price and a quote in 30 minutes, and keeps to the
+// 60 characters Google shows, dropping the longest options first.
 export function areaTitle(name) {
-  const full = `Removals ${name} | Fixed-Price Movers | Birmingham Removals`;
-  return full.length <= 60 ? full : `Removals ${name} | Birmingham Removals`;
+  const options = [
+    `Removals ${name} | Fixed Price, Free Quote in 30 Mins`,
+    `Removals ${name} | Fixed Price, Quote in 30 Mins`,
+    `Removals ${name} | Fixed Price, Fully Insured`,
+    `Removals ${name} | Fixed-Price Movers`,
+  ];
+  return options.find((t) => t.length <= 60) || `Removals ${name}`;
 }
 
 export function makeMeta({ title, description, path, image, noindex, keywords, absoluteTitle }) {

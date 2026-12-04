@@ -191,6 +191,27 @@ export default async function BlogPostPage({ params }) {
                       ))}
                     </ul>
                   )}
+                  {/* An early quote prompt after the first section. Search
+                      Console showed the long guides earning most of the
+                      site's impressions, but the only quote link sat at the
+                      end of a 10+ minute read. */}
+                  {i === 0 && post.sections.length > 2 && (
+                    <aside className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4 justify-between rounded-2xl border border-[#F97316]/30 bg-[#F97316]/5 px-6 py-5">
+                      <p className="text-[#0B1E3F] font-semibold leading-snug">
+                        Moving house in Birmingham?{" "}
+                        <span className="font-normal text-slate-600">
+                          Get a free, fixed-price quote in 30 minutes.
+                        </span>
+                      </p>
+                      <Link
+                        href="/quote"
+                        className="inline-flex shrink-0 items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#F97316] hover:bg-[#EA580C] text-white text-sm font-bold transition-colors"
+                      >
+                        Get a Free Quote
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
+                    </aside>
+                  )}
                 </section>
               ))}
             </div>

@@ -3,7 +3,9 @@
 
 const post = {
   slug: "best-areas-to-live-birmingham",
-  metaTitle: "Best Areas to Live in Birmingham (2026 Guide)",
+  // Search Console: position about 7 but only 0.5% of searchers clicked. A
+  // specific count reads as more useful than a generic "guide".
+  metaTitle: "Best Areas to Live in Birmingham 2026: 8 Suburbs Compared",
   title: "Best Areas to Live in Birmingham: A Neighbourhood Guide for 2026",
   description:
     "A neighbourhood guide to the best areas to live in Birmingham in 2026, covering schools, transport, housing and who each suburb suits.",
