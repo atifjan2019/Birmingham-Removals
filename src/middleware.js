@@ -30,7 +30,10 @@ export async function middleware(req) {
   return NextResponse.next();
 }
 
-// Routes Middleware should not run on
+// Only the admin needs the session check. This used to run on almost every
+// request (every page and every image but .png), decrypting the session
+// cookie each time for nothing, which counted against the team's Fluid
+// Active CPU. Changed 4 Dec 2026.
 export const config = {
-  matcher: ["/((?!api|_next/static|_next/image|.*\\.png$).*)"],
+  matcher: ["/admin/:path*"],
 };
