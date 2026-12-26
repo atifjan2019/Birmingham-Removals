@@ -49,9 +49,9 @@ const SERVICE_META = {
       "Affordable Birmingham student removals around the universities. Same-day slots, summer storage, fixed prices, fully insured. Halls or house, no surcharges.",
   },
   "long-distance-removals": {
-    title: "Long-Distance Removals Birmingham | UK-Wide",
+    title: "Long-Distance Removals UK | Fixed Prices from Birmingham",
     description:
-      "UK-wide long-distance removals from Birmingham to London, Manchester, Scotland and beyond. Single-trip vans, fixed quotes, fully insured. Free quote today.",
+      "Long-distance removals between Birmingham and anywhere in the UK. 3-bed homes to Manchester from £800, London from £950. Fixed price, insured. Free quote.",
   },
   "furniture-removals": {
     title: "Furniture Removals Birmingham | Single Items & Full Loads",

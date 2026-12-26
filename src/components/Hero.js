@@ -44,14 +44,13 @@ export default function Hero() {
             </div>
 
             <h1 className="font-[family-name:var(--font-space)] text-4xl sm:text-5xl lg:text-[4.25rem] font-extrabold leading-[1.05] tracking-tight mt-5">
-              Birmingham&apos;s{" "}
-              <span className="text-[#F97316]">stress-free</span> removals company
+              <span className="text-[#F97316]">Stress-free</span> removals in Birmingham
             </h1>
 
             <p className="mt-5 text-lg text-white/75 max-w-xl">
-              House moves, office relocations, man &amp; van and packing across Birmingham,
-              Solihull, Sutton Coldfield and the wider West Midlands. Fixed prices, fully
-              insured, zero surprises.
+              A Birmingham removals company for house and flat moves, offices, man &amp; van,
+              packing and storage, across the city, Solihull, Sutton Coldfield and the wider
+              West Midlands. Fixed prices, fully insured, zero surprises.
             </p>
 
             {/* Quick-quote postcode widget (client island) */}

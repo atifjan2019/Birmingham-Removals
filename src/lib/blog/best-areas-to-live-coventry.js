@@ -3,6 +3,7 @@
 
 const post = {
   slug: "best-areas-to-live-coventry",
+  quotePlace: "Coventry",
   metaTitle: "Best Areas to Live in Coventry (2026 Guide)",
   title: "Best Areas to Live in Coventry: A Neighbourhood Guide",
   description:

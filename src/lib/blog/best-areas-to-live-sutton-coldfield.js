@@ -3,6 +3,7 @@
 
 const post = {
   slug: "best-areas-to-live-sutton-coldfield",
+  quotePlace: "Sutton Coldfield",
   metaTitle: "Best Areas to Live in Sutton Coldfield (2026)",
   title: "Best Areas to Live in Sutton Coldfield: A 2026 Guide",
   description:

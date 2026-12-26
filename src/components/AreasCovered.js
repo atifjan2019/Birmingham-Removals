@@ -10,6 +10,7 @@ const primaryAreas = [
   { slug: "moseley", name: "Moseley", postcode: "B13" },
   { slug: "selly-oak", name: "Selly Oak", postcode: "B29" },
   { slug: "kings-heath", name: "Kings Heath", postcode: "B14" },
+  { slug: "northfield", name: "Northfield", postcode: "B31" },
   { slug: "erdington", name: "Erdington", postcode: "B23, B24" },
   { slug: "sutton-coldfield", name: "Sutton Coldfield", postcode: "B72–B76" },
   { slug: "solihull", name: "Solihull", postcode: "B91, B92" },

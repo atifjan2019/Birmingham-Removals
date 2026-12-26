@@ -83,7 +83,11 @@ export default function PricingLogic() {
                 typically runs <strong className="text-[#0B1E3F]">£550 to £900</strong>, and
                 man and van jobs start from <strong className="text-[#0B1E3F]">£60</strong>.
                 Your exact fixed price depends on postcode, volume and access, and it is free
-                within 30 minutes.
+                within 30 minutes. Our{" "}
+                <Link href="/blog/house-removal-costs-birmingham" className="text-[#C2410C] font-semibold underline underline-offset-2">
+                  removal costs guide
+                </Link>{" "}
+                has prices for every size of home.
               </p>
 
               <div className="mt-8 p-6 rounded-2xl bg-gradient-to-br from-[#0B1E3F] to-[#1E3A8A] text-white">

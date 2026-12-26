@@ -3,7 +3,7 @@
 export const batch4 = {
   northfield: {
     metaDescription:
-      "Removals in Northfield B31 — Church Road, Bristol Road South and Bunbury Road. Fixed-price family movers across south Birmingham. Free quote.",
+      "Northfield removal company for B31 house moves, flats and man and van. 3-bed homes from £550, price fixed in writing, fully insured. Free 30-minute quote.",
     openingHook:
       "Northfield is the large south Birmingham suburb running along Bristol Road South, with Church Road, Bunbury Road and the Northfield station district forming the residential core. The B31 housing mix is broad — 1930s semis along Bunbury Road, post-war estates around Tessall Lane and pockets of Victorian terraces closer to the station — which keeps our crews working a real variety of move types.",
     localUnique:

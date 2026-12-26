@@ -3,6 +3,7 @@
 
 const post = {
   slug: "best-areas-to-live-birmingham",
+  quotePlace: "Birmingham",
   // Search Console: position about 7 but only 0.5% of searchers clicked. A
   // specific count reads as more useful than a generic "guide".
   metaTitle: "Best Areas to Live in Birmingham 2026: 8 Suburbs Compared",
@@ -10,7 +11,7 @@ const post = {
   description:
     "A neighbourhood guide to the best areas to live in Birmingham in 2026, covering schools, transport, housing and who each suburb suits.",
   date: "2026-05-18",
-  updated: "2026-10-30",
+  updated: "2026-12-26",
   author: "The Birmingham Removals Team",
   readTime: "13 min read",
   excerpt:
@@ -103,6 +104,7 @@ const post = {
       heading: "Birmingham at a glance",
       paragraphs: [
         "Every neighbourhood in this guide has its own balance of price, character and convenience. The table below gives a quick comparison to help you shortlist before you dig into the individual area pages.",
+        "Looking further south? <a href=\"/areas/northfield\">Northfield</a>, <a href=\"/areas/longbridge\">Longbridge</a> and <a href=\"/areas/bournville\">Bournville</a> are on the same Cross-City rail line as Selly Oak.",
       ],
       table: {
         headers: ["Area", "Character", "Price feel", "Best for"],

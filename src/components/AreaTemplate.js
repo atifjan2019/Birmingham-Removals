@@ -9,6 +9,8 @@ import AreaMap from "@/components/AreaMap";
 import JsonLd from "@/components/seo/JsonLd";
 import { getSiteSettings } from "@/lib/siteSettings";
 import { BUSINESS } from "@/config/business";
+import { getCity } from "@/lib/cities";
+import { NEARBY_AREAS } from "@/lib/nearbyAreas";
 import {
   breadcrumbSchema,
   serviceAreaSchema,
@@ -32,6 +34,33 @@ const SERVICE_LINKS = [
   { slug: "piano-and-specialist-items", label: "Piano & specialist items" },
 ];
 
+// The hand-written area pages list their services without a slug, so match the
+// card to its service page by name instead of sending everyone to /services.
+const SERVICE_BY_NAME = [
+  [/^(student|HMO)/i, "student-removals"],
+  [/^(flat|apartment|studio)/i, "flat-removals"],
+  [/^(house|family home|premium house|luxury)/i, "house-removals"],
+  [/^man (and|&) van/i, "man-and-van"],
+  [/^(office|commercial|business)/i, "office-removals"],
+  [/^(full )?packing/i, "packing-service"],
+  [/^(storage|removals (and|&) storage)/i, "storage-solutions"],
+  [/^(piano|antique)/i, "piano-and-specialist-items"],
+];
+
+function serviceHref(slug, name) {
+  const match = slug || SERVICE_BY_NAME.find(([pattern]) => pattern.test(name))?.[1];
+  return match ? `/services/${match}` : "/services";
+}
+
+// The same guide prices as the home page and the house removal costs guide.
+const PRICE_ROWS = [
+  ["Man and van", "from £60"],
+  ["1-bed flat", "£250 to £450"],
+  ["2-bed house", "£350 to £650"],
+  ["3-bed house", "£550 to £900"],
+  ["4-bed house", "£800 to £1,400"],
+];
+
 export default async function AreaTemplate({
   slug,
   name,
@@ -42,13 +71,16 @@ export default async function AreaTemplate({
   localArea,
   whyUs,
   faqs,
-  nearbyAreas,
+  priceGuide = false,
   isDistantArea,
   priceRange = "££",
   mapQuery,
 }) {
   const settings = await getSiteSettings();
   const url = `${BUSINESS.url}/areas/${slug}`;
+  const nearbyAreas = (NEARBY_AREAS[slug] || [])
+    .map((s) => ({ slug: s, name: getCity(s)?.name }))
+    .filter((a) => a.name);
 
   const schemas = [
     breadcrumbSchema([
@@ -151,7 +183,7 @@ export default async function AreaTemplate({
               {services.map(({ icon: Icon, name: sName, desc, slug: serviceSlug }) => (
                 <Link
                   key={sName}
-                  href={serviceSlug ? `/services/${serviceSlug}` : "/services"}
+                  href={serviceHref(serviceSlug, sName)}
                   className="p-7 rounded-2xl border border-slate-200 bg-white hover:shadow-lg hover:border-[#F97316]/30 transition-all group"
                 >
                   {Icon ? (
@@ -185,6 +217,50 @@ export default async function AreaTemplate({
               </h2>
             </div>
             <div className="space-y-5 text-slate-700 leading-relaxed">{localArea}</div>
+          </div>
+        </section>
+      )}
+
+      {priceGuide && (
+        <section className="py-20 bg-white">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="font-[family-name:var(--font-space)] text-3xl sm:text-4xl font-extrabold text-[#0B1E3F]">
+              How much do removals in {name} cost?
+            </h2>
+            <p className="mt-5 text-slate-700 leading-relaxed">
+              These are our guide prices for a move within the Birmingham area. Your own price depends
+              on how much is moving, the access at both addresses and the distance, and it is fixed in
+              writing before you book.
+            </p>
+            <div className="mt-6 overflow-x-auto rounded-2xl border border-slate-200">
+              <table className="w-full text-left">
+                <thead className="bg-[#0B1E3F] text-white text-sm">
+                  <tr>
+                    <th scope="col" className="px-5 py-3 font-bold">Move size</th>
+                    <th scope="col" className="px-5 py-3 font-bold">Guide price</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {PRICE_ROWS.map(([size, price]) => (
+                    <tr key={size}>
+                      <th scope="row" className="px-5 py-3 font-semibold text-[#0B1E3F]">{size}</th>
+                      <td className="px-5 py-3 text-slate-700">{price}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-5 text-slate-700 leading-relaxed">
+              See what moves a price up or down in our{" "}
+              <Link href="/blog/house-removal-costs-birmingham" className="text-[#C2410C] font-semibold underline underline-offset-2">
+                Birmingham removal costs guide
+              </Link>
+              , or{" "}
+              <Link href="/quote" className="text-[#C2410C] font-semibold underline underline-offset-2">
+                get a fixed price for your {name} move
+              </Link>
+              .
+            </p>
           </div>
         </section>
       )}
@@ -244,7 +320,7 @@ export default async function AreaTemplate({
         </section>
       )}
 
-      {Array.isArray(nearbyAreas) && nearbyAreas.length > 0 && (
+      {nearbyAreas.length > 0 && (
         <section className="py-16 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="mb-8">

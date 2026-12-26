@@ -36,6 +36,12 @@ const uniqueContent = {
   ...batch14,
 };
 
+// Titles written for the searches a page already gets in Search Console, where
+// they differ from the standard pattern.
+const AREA_TITLES = {
+  northfield: "Removals Northfield B31 | Removal Company, Fixed Prices",
+};
+
 const rawAreaPages = [
   { name: `Handsworth Wood`, slug: "handsworth-wood", postcodes: `B20`, postcode: `B20`, borough: `Birmingham`, region: `West Midlands`, group: `Birmingham`, refs: ["Handsworth Wood Road","Hamstead Hill","Church Lane"], housing: `large inter-war semis, detached homes and extended family houses`, access: `A34 Walsall Road, the A4040 Outer Circle and M6 J7`, market: `multi-generational families and larger house moves in north-west Birmingham`, isDistantArea: false, expandedExisting: false, priority: 0.7 },
   { name: `Boldmere`, slug: "boldmere", postcodes: `B73`, postcode: `B73`, borough: `Birmingham / Sutton Coldfield`, region: `West Midlands`, group: `Birmingham`, refs: ["Boldmere Road","Jockey Road","Sutton Park Boldmere Gate"], housing: `Victorian terraces, 1930s semis and flats above the shops`, access: `A5127 Birmingham Road, Jockey Road and Chester Road`, market: `first homes, flats and short moves within Sutton Coldfield`, isDistantArea: false, expandedExisting: false, priority: 0.7 },
@@ -380,7 +386,7 @@ function buildFaqs(area) {
     ? `Yes. We cover moves to and from ${area.name} as part of our wider West Midlands and nationwide service. It is usually a full-day job, and we price mileage, crew time and return travel into the fixed quote.`
     : `Yes. ${area.name} is inside our regular West Midlands coverage, and we quote ${area.postcodes} moves without hidden mileage charges.`;
   const generic = [
-    { q: `How much do removals in ${area.name} cost?`, a: `Most ${area.name} moves are priced after we know the volume, access, floor levels and destination. Smaller man and van jobs are cheaper, while full-house moves with packing, storage or specialist items cost more; every quote is fixed in writing.` },
+    deepen[area.slug]?.costFaq || { q: `How much do removals in ${area.name} cost?`, a: `Most ${area.name} moves are priced after we know the volume, access, floor levels and destination. Smaller man and van jobs are cheaper, while full-house moves with packing, storage or specialist items cost more; every quote is fixed in writing.` },
     { q: `Do you cover ${area.name} ${area.postcodes}?`, a: distantAnswer },
     { q: `Can you handle parking or access around ${refs}?`, a: `Yes. We check the loading position before the job, including restrictions, narrow streets, shared drives and any need to speak with neighbours, building managers or the council about access.` },
     { q: `What type of homes do you usually move in ${area.name}?`, a: `We commonly move ${area.housing} in and around ${area.name}. The equipment and crew size are matched to that property type, from stair protection in period homes to long-carry planning on estate roads.` },
@@ -394,15 +400,9 @@ function buildFaqs(area) {
   return generic;
 }
 
-function buildNearby(area) {
-  const sameGroup = rawAreaPages.filter((candidate) => candidate.slug !== area.slug && candidate.group === area.group).slice(0, 6);
-  const fallback = rawAreaPages.filter((candidate) => candidate.slug !== area.slug && candidate.region === area.region).slice(0, 6);
-  return (sameGroup.length >= 4 ? sameGroup : fallback).slice(0, 6).map(({ slug, name }) => ({ slug, name }));
-}
-
 export const areaPages = rawAreaPages.map((area) => ({
   ...area,
-  title: areaTitle(area.name),
+  title: AREA_TITLES[area.slug] || areaTitle(area.name),
   metaDescription: buildMetaDescription(area),
   canonical: `${BUSINESS.url}/areas/${area.slug}`,
   shortDescription: buildShortDescription(area),
@@ -413,7 +413,7 @@ export const areaPages = rawAreaPages.map((area) => ({
   localParagraphs: buildLocalParagraphs(area),
   whyUs: buildWhyUs(area),
   faqs: buildFaqs(area),
-})).map((area) => ({ ...area, nearby: buildNearby(area) }));
+}));
 
 export const areaPagesBySlug = Object.fromEntries(areaPages.map((area) => [area.slug, area]));
 

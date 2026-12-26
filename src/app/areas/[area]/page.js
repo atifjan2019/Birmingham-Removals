@@ -114,7 +114,7 @@ export default async function AreaPage({ params }) {
         localArea={<RichLocalArea paragraphs={areaPage.localParagraphs} />}
         whyUs={areaPage.whyUs}
         faqs={areaPage.faqs}
-        nearbyAreas={areaPage.nearby}
+        priceGuide={areaPage.slug === "northfield"}
         isDistantArea={areaPage.isDistantArea}
       />
     );

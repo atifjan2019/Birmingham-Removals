@@ -29,11 +29,11 @@ export async function generateMetadata() {
   return {
   metadataBase: new URL(BUSINESS.url),
   title: {
-    default: "Birmingham Removals | Fixed-Price House & Office Movers",
+    default: "Birmingham Removals Company | House Moves, Fixed Prices",
     template: "%s | Birmingham Removals",
   },
   description:
-    "Birmingham's 5-star removals company since 2015. Fixed prices, fully insured, DBS-checked crews. House, office, man & van across the West Midlands.",
+    "Removals in Birmingham at a fixed price: 2-bed homes from £350, man and van from £60. Fully insured, DBS-checked crews. Free quote in 30 minutes.",
   // Use the trailing-slash origin so the canonical and og:url match exactly
   // (Next normalises the root canonical with a trailing slash via metadataBase).
   alternates: { canonical: `${BUSINESS.url}/` },
@@ -51,9 +51,9 @@ export async function generateMetadata() {
     apple: [{ url: faviconUrl }],
   },
   openGraph: {
-    title: "Birmingham Removals | Fixed-Price House & Office Movers",
+    title: "Birmingham Removals Company | House Moves, Fixed Prices",
     description:
-      "Birmingham's 5-star removals company since 2015. Fixed prices, fully insured, DBS-checked crews. House, office, man & van across the West Midlands.",
+      "Removals in Birmingham at a fixed price: 2-bed homes from £350, man and van from £60. Fully insured, DBS-checked crews. Free quote in 30 minutes.",
     type: "website",
     locale: "en_GB",
     url: `${BUSINESS.url}/`,
@@ -62,7 +62,7 @@ export async function generateMetadata() {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Birmingham Removals | Fixed-Price House & Office Movers",
+    title: "Birmingham Removals Company | House Moves, Fixed Prices",
     description:
       "Birmingham's 5-star removals company. Fixed prices, fully insured, DBS-checked crews across the West Midlands.",
     images: [BUSINESS.ogImage],

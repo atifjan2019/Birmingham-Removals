@@ -8,7 +8,7 @@ import blogPosts from "@/lib/blogData";
 // meaningfully updated. Update the relevant date here when you change a page so
 // the sitemap stays honest (avoid stamping every URL with the same build time).
 const LASTMOD = {
-  home: "2026-10-30",
+  home: "2026-12-26",
   marketing: "2026-10-30", // /about, /contact, /faq, /reviews, /services, /areas
   quote: "2026-05-22",
   service: "2026-05-23", // /services/[slug]
@@ -46,8 +46,10 @@ const AREA_UPDATED = Object.fromEntries(
     "whitley-coventry", "walsgrave", "potters-green", "bell-green-coventry", "kingshurst", "fordbridge", "meriden-village",
   ].map((slug) => [slug, "2026-10-30"])
 );
+AREA_UPDATED["northfield"] = "2026-12-26";
+AREA_UPDATED["kings-heath"] = "2026-12-26";
 // Service pages added or rewritten after the May pass.
-const SERVICE_UPDATED = { "flat-removals": "2026-10-30", "piano-and-specialist-items": "2026-10-30" };
+const SERVICE_UPDATED = { "long-distance-removals": "2026-12-26", "flat-removals": "2026-10-30", "piano-and-specialist-items": "2026-10-30" };
 const BLOG_LASTMOD = new Map(blogPosts.map((p) => [p.slug, p.updated || p.date]));
 
 function lastModFor(path) {

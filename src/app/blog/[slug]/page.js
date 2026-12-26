@@ -3,6 +3,7 @@ import Link from "next/link";
 import Navbar from "@/components/NavbarServer";
 import Footer from "@/components/FooterServer";
 import CTAStrip from "@/components/CTAStrip";
+import StickyMobileCTA from "@/components/StickyMobileCTA";
 import { BreadcrumbBar } from "@/components/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
 import {
@@ -53,6 +54,28 @@ function formatDate(iso) {
   });
 }
 
+function QuotePrompt({ place, mid }) {
+  return (
+    <aside className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4 justify-between rounded-2xl border border-[#F97316]/30 bg-[#F97316]/5 px-6 py-5">
+      <p className="text-[#0B1E3F] font-semibold leading-snug">
+        {mid ? "What would your move cost?" : place ? `Moving house in ${place}?` : "Planning a move in Birmingham?"}{" "}
+        <span className="font-normal text-slate-600">
+          {mid && place
+            ? "3-bed house moves usually cost £550 to £900. Get your own fixed price, free."
+            : "Get a free, fixed-price quote in 30 minutes."}
+        </span>
+      </p>
+      <Link
+        href="/quote"
+        className="inline-flex shrink-0 items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#F97316] hover:bg-[#EA580C] text-white text-sm font-bold transition-colors"
+      >
+        {mid ? "Get My Price" : "Get a Free Quote"}
+        <ArrowRight className="w-4 h-4" />
+      </Link>
+    </aside>
+  );
+}
+
 export default async function BlogPostPage({ params }) {
   const { slug } = await params;
   const post = getPostBySlug(slug);
@@ -60,6 +83,7 @@ export default async function BlogPostPage({ params }) {
 
   const settings = await getSiteSettings();
   const headings = post.sections.map((s) => ({ text: s.heading, id: slugifyHeading(s.heading) }));
+  const midPrompt = post.sections.length >= 8 ? Math.floor(post.sections.length / 2) : -1;
   const showToc = post.sections.length > 3;
 
   const schemas = [
@@ -191,26 +215,11 @@ export default async function BlogPostPage({ params }) {
                       ))}
                     </ul>
                   )}
-                  {/* An early quote prompt after the first section. Search
-                      Console showed the long guides earning most of the
-                      site's impressions, but the only quote link sat at the
-                      end of a 10+ minute read. */}
-                  {i === 0 && post.sections.length > 2 && (
-                    <aside className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4 justify-between rounded-2xl border border-[#F97316]/30 bg-[#F97316]/5 px-6 py-5">
-                      <p className="text-[#0B1E3F] font-semibold leading-snug">
-                        Moving house in Birmingham?{" "}
-                        <span className="font-normal text-slate-600">
-                          Get a free, fixed-price quote in 30 minutes.
-                        </span>
-                      </p>
-                      <Link
-                        href="/quote"
-                        className="inline-flex shrink-0 items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#F97316] hover:bg-[#EA580C] text-white text-sm font-bold transition-colors"
-                      >
-                        Get a Free Quote
-                        <ArrowRight className="w-4 h-4" />
-                      </Link>
-                    </aside>
+                  {/* Quote prompts after the first section and again around the
+                      middle. Search Console shows the long guides earning most
+                      of the site's impressions, and few readers reach the end. */}
+                  {(i === 0 || i === midPrompt) && post.sections.length > 2 && (
+                    <QuotePrompt place={post.quotePlace} mid={i !== 0} />
                   )}
                 </section>
               ))}
@@ -240,7 +249,7 @@ export default async function BlogPostPage({ params }) {
             {/* End CTA */}
             <div className="mt-14 p-8 rounded-3xl bg-gradient-to-br from-[#0B1E3F] to-[#1E3A8A] text-white text-center">
               <h2 className="font-[family-name:var(--font-space)] text-2xl font-extrabold mb-2">
-                Need a removal in Birmingham?
+                Need a removal in {post.quotePlace || "Birmingham"}?
               </h2>
               <p className="text-white/80 mb-6">Get your free, fixed-price quote in 30 minutes.</p>
               <Link
@@ -282,6 +291,7 @@ export default async function BlogPostPage({ params }) {
         <CTAStrip settings={settings} />
       </main>
       <Footer settings={settings} />
+      <StickyMobileCTA settings={settings} />
     </>
   );
 }

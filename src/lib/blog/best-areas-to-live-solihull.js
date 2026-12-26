@@ -3,6 +3,7 @@
 
 const post = {
   slug: "best-areas-to-live-solihull",
+  quotePlace: "Solihull",
   metaTitle: "Best Areas to Live in Solihull (2026 Guide)",
   title: "Best Areas to Live in Solihull: A 2026 Neighbourhood Guide",
   description:

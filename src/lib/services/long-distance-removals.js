@@ -6,7 +6,7 @@ const longDistanceRemovals = {
   title: "Long-Distance Removals",
   shortDesc:
     "UK-wide moves from Birmingham, including London, Manchester, Leeds, Bristol, Edinburgh and beyond. Single-trip vans, fixed quotes, fully insured throughout.",
-  heroHeading: "Long-Distance Removals from Birmingham",
+  heroHeading: "Long-Distance Removals Across the UK",
   heroSubtext:
     "Moving out of Birmingham, or relocating to it from elsewhere in the UK? Our long-distance crews handle full-load single-day moves anywhere from Cornwall to the Highlands, with one fixed price agreed before we set off.",
   sections: [
@@ -23,19 +23,33 @@ const longDistanceRemovals = {
       paragraphs: [
         "Long-distance removal prices depend on three things: the size of your home, the distance involved and how easy access is at both ends. The table below gives realistic fixed-price ranges for full-home moves from Birmingham to popular UK destinations.",
         "These prices are based on a single-trip, single-day move with packing handled by you. Adding our <a href=\"/services/packing-service\">full packing service</a>, specialist <a href=\"/services/piano-and-specialist-items\">piano</a> handling or short-term storage at either end is priced separately and only added if you ask for it.",
+        "Your route not listed? <a href=\"/quote\">Get a fixed price for your long-distance move</a> with just the two postcodes, the size of your home and a rough date.",
       ],
       table: {
         headers: ["Destination from Birmingham", "Distance", "Typical 3-Bed Cost"],
         rows: [
           ["London", "Around 120 miles", "£950 to £1,500"],
           ["Manchester", "Around 90 miles", "£800 to £1,300"],
-          ["Leeds or Sheffield", "Around 100 miles", "£850 to £1,400"],
+          ["Leeds or Sheffield", "Around 90 to 120 miles", "£850 to £1,400"],
           ["Bristol or Cardiff", "Around 90 to 105 miles", "£800 to £1,350"],
           ["Newcastle", "Around 210 miles", "£1,300 to £2,000"],
           ["Edinburgh or Glasgow", "Around 290 miles", "£1,600 to £2,500"],
-          ["Cornwall (Truro etc.)", "Around 280 miles", "£1,600 to £2,400"],
+          ["Cornwall (Truro etc.)", "Around 250 miles", "£1,600 to £2,400"],
         ],
       },
+    },
+    {
+      heading: "How to Keep the Cost of a Long-Distance Move Down",
+      paragraphs: [
+        "On a long run, most of the cost is the crew's day, the vehicle and the fuel. These are the things that make the biggest difference to a long-distance quote.",
+      ],
+      list: [
+        "Be flexible on the date. Mid-month is quieter than the end of the month, when most completions fall",
+        "Clear out before the survey. Less to move can mean a smaller vehicle",
+        "Do your own packing, and have every box sealed and labelled before the crew arrives",
+        "Sort out parking at both ends, so the crew is not carrying from further down the street",
+        "Tell us about stairs, lifts and awkward items early, so the first quote is the right one",
+      ],
     },
     {
       heading: "How a Long-Distance Move Works",

@@ -71,8 +71,8 @@ export default async function Home() {
       <CTAStrip settings={settings} />
       <Footer settings={settings} />
       <StickyMobileCTA settings={settings} />
-      <time dateTime="2026-05-23" className="sr-only">
-        Last updated 23 May 2026
+      <time dateTime="2026-12-26" className="sr-only">
+        Last updated 26 December 2026
       </time>
     </QuoteModalProvider>
   );

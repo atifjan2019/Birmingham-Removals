@@ -3,6 +3,23 @@
 // localUnique copy and two more hand-written FAQs ahead of the generic ones.
 
 export const deepen = {
+  northfield: {
+    costFaq: {
+      q: "How much do removals in Northfield cost?",
+      a: "As a guide, a 2-bedroom house move costs £350 to £650, a 3-bedroom house £550 to £900, and man and van jobs start from £60. The exact figure depends on volume, access and distance. We fix it in writing before you book, usually within 30 minutes of your enquiry.",
+    },
+    localExtra: [
+      "If you are comparing removal companies in Northfield, ask each one the same three things: is the price fixed in writing, what insurance covers your furniture on the van, and are the crew employed or subcontracted on the day. Our quotes are fixed, goods in transit are covered up to £10m, and the crew is our own.",
+      "Northfield also sits next to several areas we move people to and from: Longbridge and West Heath to the south, Weoley Castle and Bartley Green to the north, and Kings Norton and Cotteridge to the east. Short moves like these can often be loaded and unloaded in the same day.",
+    ],
+    extraFaqs: [
+      {
+        q: "Do you offer a man with a van in Northfield for smaller moves?",
+        a: "Yes. For a single room, a small flat or a few pieces of furniture, our man and van service is cheaper than a full removals crew. Prices start from £60 and the load is still insured.",
+      },
+    ],
+  },
+
   stourbridge: {
     localExtra: [
       "Stourbridge is really several places under one DY8 postcode, and we price each differently. Wollaston and the Norton side are mostly 1930s semis and larger detached houses with drives, so a 7.5-tonne lorry can usually sit on the frontage and the job is a straight load. Amblecote, Lye and the streets around the Crystal Leisure Centre are older terraces with on-street parking, where we start early to claim the kerb and often use a Luton rather than a lorry. Pedmore and the lanes towards Hagley are bigger plots with long drives and mature trees that catch a high-sided vehicle, so we check the approach on the survey.",
